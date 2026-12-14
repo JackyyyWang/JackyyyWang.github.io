@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5">
-<meta name="description" content="Jiacheng (Jacky) Wang works with clinicians on multimodal medical imaging, foundation models, generative AI, agentic AI and biostatistics. Explore his research and publications.">
+<meta name="description" content="Jiacheng (Jacky) Wang works with clinicians on multimodal medical imaging, generative AI and large language models for clinical trial research.">
 <meta name="author" content="Jiacheng (Jacky) Wang 王嘉诚">
 <title>Jiacheng (Jacky) Wang · Clinical in the Loop</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2060%22%20color%3D%22%23245f5c%22%3E%0A%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.55%22%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2225.5%22%20ry%3D%2217.1%22%20transform%3D%22rotate(0%2030%2030)%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2225.5%22%20ry%3D%2217.1%22%20transform%3D%22rotate(22.5%2030%2030)%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2225.5%22%20ry%3D%2217.1%22%20transform%3D%22rotate(45%2030%2030)%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2225.5%22%20ry%3D%2217.1%22%20transform%3D%22rotate(67.5%2030%2030)%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2225.5%22%20ry%3D%2217.1%22%20transform%3D%22rotate(90%2030%2030)%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2225.5%22%20ry%3D%2217.1%22%20transform%3D%22rotate(112.5%2030%2030)%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2225.5%22%20ry%3D%2217.1%22%20transform%3D%22rotate(135%2030%2030)%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2225.5%22%20ry%3D%2217.1%22%20transform%3D%22rotate(157.5%2030%2030)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2213%22%20r%3D%223.8%22%20fill%3D%22%23bb6f43%22%20stroke%3D%22none%22%2F%3E%0A%3C%2Fsvg%3E">
@@ -19,7 +19,7 @@ root.dataset.theme=root.dataset.preference||(matchMedia('(prefers-color-scheme: 
 <meta property="og:title" content="Jiacheng (Jacky) Wang · Clinical in the Loop">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jackyyywang.github.io/">
-<meta property="og:description" content="Research in multimodal medical imaging and AI for health. Projects, publications, and open tools.">
+<meta property="og:description" content="Multimodal medical imaging, clinical trial research with Qwen, and a new direction in vision-language models.">
 </head>
 <body>
 <a href="#research" class="skip">Skip to research</a>
@@ -154,14 +154,17 @@ root.dataset.theme=root.dataset.preference||(matchMedia('(prefers-color-scheme: 
   <li><a href="#papers-synthesis">Generative AI</a></li>
   <li><a href="#papers-foundation">Foundation Models</a></li>
   <li><a href="#science">Agentic AI</a></li>
+  <li><a href="#trials" aria-label="LLMs for clinical trial research">LLMs</a></li>
+  <li><a href="#explore" aria-label="VLMs, my next research direction">VLMs</a></li>
   <li><a href="#light-my-cells">AI for Science</a></li>
   <li><a href="#honors">Benchmarking</a></li>
  </ul>
  <nav class="local-nav" aria-label="Page sections"><a href="#news"><span>Latest news</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M4 13H13V4"/></svg></a><a href="#research"><span>Research</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M4 13H13V4"/></svg></a><a href="#publications"><span>Publications</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M4 13H13V4"/></svg></a><a href="#tools"><span>Open tools</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M4 13H13V4"/></svg></a><a href="#honors"><span>Honors</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M4 13H13V4"/></svg></a><a href="#misc"><span>Misc</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M4 13H13V4"/></svg></a></nav>
  <div class="bio-copy">
-  <p class="shortbio research-aim">I build <strong>multimodal AI with clinicians in the loop</strong>. When two scans look different, how much of that change comes from the patient and how much from the scanner? I adapt <a href="#papers-foundation">foundation models</a> to combine MRI sequences and use <a href="#papers-synthesis">generative AI</a> to estimate myelin maps from routine scans. I’m exploring how <a href="#science">agentic AI</a> can check image alignment and flag cases for clinical review.</p>
+  <p class="shortbio research-aim">I build <strong>multimodal AI with clinicians in the loop</strong>. When two scans look different, how much of that change comes from the patient and how much from the scanner? I adapt <a href="#papers-foundation">foundation models</a> to combine MRI sequences and use <a href="#papers-synthesis">generative AI</a> to estimate myelin maps from routine scans. I’ve also used <a href="#trials">Qwen and other LLMs</a> to study clinical trial records. Next, I want to use <a href="#explore">vision-language models</a> to link findings in radiology reports to the scans that support them.</p>
   <dl class="expertise" aria-label="Research methods">
     <dt>Image analysis</dt><dd><a href="#papers-seg">Segmentation</a> <i>·</i> <a href="#papers-reg">Registration</a> <i>·</i> <a href="#papers-synthesis">Synthesis</a><br><a href="#clinical">Classification</a> <i>·</i> <a href="#papers-detection">Detection</a></dd>
+    <dt>Agentic AI</dt><dd>Exploring <a href="#science">image alignment checks</a> for clinical review</dd>
     <dt>Data science</dt><dd><a href="#papers-stats">Biostatistics</a> <i>·</i> Bioinformatics</dd>
   </dl>
   <p class="shortbio">I defended my PhD thesis in computer science at <strong>Vanderbilt University</strong> in July 2026. With my advisor <a href="https://computing.vanderbilt.edu/person/ipek-oguz/" target="_blank" rel="noopener">Ipek Oguz</a> and clinical mentor <a href="https://www.vumc.org/bagnato-lab/person/dr-francesca-bagnato" target="_blank" rel="noopener">Francesca Bagnato</a>, I studied multiple sclerosis using <button class="spot" type="button" data-focus="1">brain and spinal cord MRI</button>. I also stitched together <button class="spot" type="button" data-focus="4">retinal OCT scans</button> and collaborated on <a href="#endoscopy">endoscopic video analysis</a>.</p>
@@ -242,9 +245,17 @@ root.dataset.theme=root.dataset.preference||(matchMedia('(prefers-color-scheme: 
    <p class="finding">With one diameter as input, SAPP reached a 3D Dice score of 0.76 on fully labeled scans.</p>
    <div class="links"><a href="https://doi.org/10.1007/978-3-032-36987-1_11" target="_blank" rel="noopener">ECCV 2026 paper</a><a href="#papers-multi">More multimodal work</a></div>
    <details><summary>From a diameter to a SAM 2 prompt</summary><p>A diameter gives two endpoints. I turned the segment between them into a series of point prompts on the marked slice.</p><div class="crop prompt-figure"><img src="figures/diameter.webp" loading="lazy" alt="A diameter measured by a radiologist and the point prompts derived from it"></div></details>
-   <details id="patents"><summary>Validation &amp; patent filings in the U.S. and China</summary><p>We tested SAPP on 3,504 fully annotated scans from 11 cohorts. On 516 routine exams from three more cohorts, we compared contours on the measured slice. SAPP achieved a mean 2D Dice score of 0.83.</p><p>At Siemens Healthineers, we filed U.S. and Chinese patent applications covering two inventions in prostate MRI.</p></details><details id="trials"><summary>Related work on urologic cancer trials</summary><p>I helped analyze 1,597 U.S. phase II and III trials in prostate, kidney and bladder cancer. Of the 445 that ended early, 41.8% reported poor enrollment as the reason.</p>
-  <div class="links"><a href="https://doi.org/10.1200/OP-26-00162" target="_blank" rel="noopener">JCO Oncology Practice</a><a href="https://doi.org/10.1016/j.urology.2026.09.053" target="_blank" rel="noopener">Urology</a></div>
-  <button class="launch" data-tool="atlas">Explore CTgov Atlas</button><p>The demo uses 24 separate public registry records. Try filtering for terminated prostate trials.</p></details>
+   <details id="patents"><summary>Validation &amp; patent filings in the U.S. and China</summary><p>We tested SAPP on 3,504 fully annotated scans from 11 cohorts. On 516 routine exams from three more cohorts, we compared contours on the measured slice. SAPP achieved a mean 2D Dice score of 0.83.</p><p>At Siemens Healthineers, we filed U.S. and Chinese patent applications covering two inventions in prostate MRI.</p></details>
+   <details id="trials">
+    <summary><span><strong>CTgov Atlas</strong> · LLMs for clinical trials</span></summary>
+    <p>Why do some cancer trials stop early? With collaborators at the <strong>University of Rochester</strong>, I used <strong>large language models (LLMs)</strong>, including <strong>Qwen</strong>, to analyze text in ClinicalTrials.gov records.</p>
+    <p>In related work, we studied <strong>1,597 U.S. phase II and III trials</strong> in prostate, kidney and bladder cancer. Of the 445 that ended early, 41.8% cited poor enrollment.</p>
+    <div class="links"><a href="https://doi.org/10.1200/OP-26-00162" target="_blank" rel="noopener">JCO Oncology Practice</a><a href="https://doi.org/10.1016/j.urology.2026.09.053" target="_blank" rel="noopener">Urology</a></div>
+    <div class="trial-demo">
+     <button class="launch" data-tool="atlas">Explore CTgov Atlas</button>
+     <p>Browse a separate sample of 24 public records. Search for “prostate” and set the status to “Terminated.”</p>
+    </div>
+   </details>
   </div>
   <div class="slot">
   <figure class="lab" data-id="1" aria-label="SAPP · Multimodal prostate MRI">
@@ -320,7 +331,10 @@ root.dataset.theme=root.dataset.preference||(matchMedia('(prefers-color-scheme: 
 </article></section>
 <section id="explore" class="wrap explore" aria-labelledby="moretitle">
  <div class="sidehead"><h2 id="moretitle">More to explore</h2><a class="more" href="#contact">Let’s collaborate</a></div>
- <p>What changed for this patient between visits? I’d love to connect what we see on a scan with the treatment decisions that followed and how the patient felt months later.</p>
+ <div class="vision-aim">
+  <p class="vision-question">The report says <em>“new lesion.”</em> What did that spot look like on the previous scan?</p>
+  <p>I want to build <strong>vision-language models (VLMs)</strong> that let a clinician select a phrase in a report and see the corresponding region on both scans, side by side.</p>
+ </div>
 </section>
 <section id="publications" class="papers">
  <div class="wrap">
@@ -415,8 +429,8 @@ root.dataset.theme=root.dataset.preference||(matchMedia('(prefers-color-scheme: 
   <article>
    <svg aria-hidden="true" viewBox="0 0 56 56"><path d="M6 12H51M6 23H51M6 34H51M6 45H51" stroke-dasharray="2 3" opacity=".6"/><path d="M8 12H26M13 23H46M7 34H36M24 45H47" stroke-width="2"/><g fill="currentColor"><circle cx="26" cy="12" r="3"/><circle cx="46" cy="23" r="3"/><circle cx="47" cy="45" r="3"/></g><circle cx="36" cy="34" r="3.5" fill="#b36434" stroke="none"/></svg>
    <div><h3>CTgov Atlas</h3>
-    <p>In collaboration with the <strong>University of Rochester</strong>, I study why urologic cancer trials end early. Explore 24 public ClinicalTrials.gov records in the demo.</p>
-    <div class="tool-actions"><button data-tool="atlas">Explore CTgov Atlas<svg class="exit-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></button><a href="#trials">Research</a></div>
+    <p>Search 24 public ClinicalTrials.gov records by condition and filter by phase or status. The demo accompanies our work with the <strong>University of Rochester</strong> on urologic cancer trials.</p>
+    <div class="tool-actions"><button data-tool="atlas">Explore CTgov Atlas<svg class="exit-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></button><a href="#trials">Research with Qwen</a></div>
     <p class="dataset"><a href="mailto:jiacheng.wang.1@vanderbilt.edu?subject=CTgov%20Atlas%20dataset%20inquiry">Contact me</a> for the full dataset and more information.</p>
    </div>
   </article>

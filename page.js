@@ -456,7 +456,7 @@ function follow(id=location.hash.slice(1),focus=false){
  if(match)selectArea(chapters.indexOf(match));
  if(node.tagName==='DETAILS')node.open=true;
  if(!match&&node.tagName!=='DETAILS')return false;
- if(id==='light-my-cells'){
+ if(id==='light-my-cells'||id==='trials'){
   if(focus)$('summary',node)?.focus({preventScroll:true});
   requestAnimationFrame(()=>node.scrollIntoView({block:'center'}));
   return true
@@ -925,7 +925,7 @@ const atlas=anatomyAtlas({stage,reduce,select:choose});
 const selections=[
  ['Explore the research',[],'Select a region to zoom in'],
  ['Neuro',[['Brain segmentation','neuro-work'],['Classification','clinical'],['MRI synthesis','neuro-work'],['Spinal cord lesion detection','neuro-work']],'MS-Multi-Spine 2025 · 1st place','neuro-work'],
- ['Urology',[['Multimodal MRI','foundation'],['Lesion segmentation','foundation'],['Foundation models','foundation'],['Clinical trial analysis','trials']],'ECCV 2026 · U.S. and Chinese patent filings','patents'],
+ ['Urology',[['Multimodal MRI','foundation'],['Lesion segmentation','foundation'],['Foundation models','foundation'],['LLMs for clinical trials','trials']],'ECCV 2026 · U.S. and Chinese patent filings','patents'],
  ['Cardiac',[['Whole-heart segmentation','benchmark'],['Image synthesis','benchmark'],['Cross-site evaluation','benchmark']],'MICCAI CARE 2026 · Best Paper & MRI winner','care-award'],
  ['Retinal imaging',[['OCT mosaicking','retina'],['Image alignment','registration'],['Benchmarking','registration']],'ISBI oral · IEEE TMI · Learn2Reg','registration'],
  ['Cells & tissue',[['Fluorescence synthesis','light-my-cells'],['Image stitching','science'],['Multimodal alignment','shg'],['Cell segmentation','papers-cell-seg']],'Light My Cells · ISBI 2024','light-my-cells']

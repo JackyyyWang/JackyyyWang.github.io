@@ -786,6 +786,13 @@ html:has(dialog[open]){overflow:hidden}
 .misc>h3{line-height:1.6}
 .misc p{font-size:15px;line-height:1.6}
 #trials .launch{margin:0}
+#trials summary strong,#explore strong{font-weight:600;color:var(--accent)}
+#trials:target[open]{border-color:var(--accent)}
+#trials .trial-demo{margin-top:16px;padding:11px 15px;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.work #trials .trial-demo p{margin:5px 0 0;font-size:14px;color:var(--text)}
+#explore .vision-question{color:var(--ink);font:400 clamp(22px,2vw,29px)/1.22 var(--face);text-wrap:balance;max-width:48ch;margin-bottom:10px}
+#explore .vision-question em{color:var(--accent)}
+#explore .vision-aim>p+p{font-size:16px;text-wrap:pretty}
 @media(min-width:981px) and (max-width:1110px){
  .hero{grid-template-columns:minmax(0,1fr) 30%;gap:2.7%}
  .hero .intro{grid-template-columns:24% minmax(0,1fr);column-gap:4%}
