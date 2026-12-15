@@ -43,9 +43,9 @@ const types=all('.types button');
 const facets={area:all('.choices [data-area]'),method:all('.choices [data-method]')};
 const selects={area:$('#pub-area'),method:$('#pub-method')};
 const selectedFacets={area:'all',method:'all'};
-const topics={reg:'image alignment registration reliable imaging stitching',brain:'brain spine MS neuro neurology',uro:'urology genitourinary',heart:'cardiac heart',cell:'cell cells tissue pathology microscopy histology',retina:'retina retinal imaging',abdomen:'abdominal pancreas colon tumor',endo:'endoscopy',lead:'first author',foundation:'SAM foundation models',seg:'segmentation',synthesis:'synthesis generative AI gen AI genai',multi:'multimodal multi modal',detection:'detection',stats:'biostatistics statistics',depth:'depth estimation'};
+const topics={reg:'image alignment registration reliable imaging stitching',brain:'brain neuro neurology',pet:'PET positron emission tomography molecular imaging radiotracer NYU Langone CAI2R',uro:'urology genitourinary',heart:'cardiac heart',cell:'cell cells tissue pathology microscopy histology',retina:'retina retinal imaging',abdomen:'abdominal pancreas colon tumor',endo:'endoscopy',lead:'first author',foundation:'SAM foundation models',seg:'segmentation',synthesis:'synthesis generative AI gen AI genai',multi:'multimodal multi modal',detection:'detection',stats:'biostatistics statistics',depth:'depth estimation'};
 const paperTags=papers.map(p=>p.dataset.tags.split(' '));
-const words=papers.map((p,i)=>normalize([...p.querySelectorAll('.pubinfo b,.title,.resources')].map(n=>n.textContent).join(' ')+' '+[...p.querySelector('.pubinfo').childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ')+' '+p.dataset.kind+' '+(p.dataset.alias||'')+' '+paperTags[i].map(k=>topics[k]).join(' ')));
+const words=papers.map((p,i)=>normalize([...p.querySelectorAll('.pubinfo b,.title,.resources')].map(n=>n.textContent).join(' ')+' '+[...p.querySelector('.pubinfo').childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ')+' '+(p.dataset.tags.includes('brain')&&!p.dataset.tags.includes('pet')?'spine MS ':'')+p.dataset.kind+' '+(p.dataset.alias||'')+' '+paperTags[i].map(k=>topics[k]).join(' ')));
 const labels=new Map(Object.entries(facets).flatMap(([key,items])=>items.map(b=>[b.dataset[key],b.textContent])));
 papers.forEach((p,i)=>{
  const note=document.createElement('div');
@@ -58,8 +58,8 @@ function displayPapers(){
  const terms=normalize(query.value).split(' ');
  const active=kind!=='all'||firstAuthor.checked||query.value.length>0||Object.values(selectedFacets).some(k=>k!=='all');
  const selected=papers.filter((p,i)=>(kind==='all'||p.dataset.kind.split(' ').includes(kind))&&(!firstAuthor.checked||paperTags[i].includes('lead'))&&
-  Object.values(selectedFacets).every(k=>k==='all'||paperTags[i].includes(k))&&terms.every(w=>words[i].includes(w)));
- $('#publications').classList.toggle('show-metrics',kind==='journal'&&selected.length>0);
+  Object.values(selectedFacets).every(k=>k==='all'||paperTags[i].includes(k))&&terms.every(w=>w==='pet'?paperTags[i].includes('pet'):words[i].includes(w)));
+ $('#publications').classList.toggle('show-metrics',kind==='journal'&&selected.some(p=>p.querySelector('.jmetric')));
  types.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===kind)));
  for(const [group,buttons] of Object.entries(facets)){
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[group]===selectedFacets[group])));
@@ -456,7 +456,7 @@ function follow(id=location.hash.slice(1),focus=false){
  if(match)selectArea(chapters.indexOf(match));
  if(node.tagName==='DETAILS')node.open=true;
  if(!match&&node.tagName!=='DETAILS')return false;
- if(id==='light-my-cells'||id==='trials'){
+ if(id==='light-my-cells'||id==='trials'||id==='molecular-imaging'){
   if(focus)$('summary',node)?.focus({preventScroll:true});
   requestAnimationFrame(()=>node.scrollIntoView({block:'center'}));
   return true
@@ -924,7 +924,7 @@ function spinTo(target,duration){
 const atlas=anatomyAtlas({stage,reduce,select:choose});
 const selections=[
  ['Explore the research',[],'Select a region to zoom in'],
- ['Neuro',[['Brain segmentation','neuro-work'],['Classification','clinical'],['MRI synthesis','neuro-work'],['Spinal cord lesion detection','neuro-work']],'MS-Multi-Spine 2025 · 1st place','neuro-work'],
+ ['Neuro',[['Brain segmentation','neuro-work'],['Classification','clinical'],['MRI synthesis','neuro-work'],['Spinal cord lesion detection','neuro-work'],['PET imaging','molecular-imaging']],'MS-Multi-Spine 2025 · 1st place','neuro-work'],
  ['Urology',[['Multimodal MRI','foundation'],['Lesion segmentation','foundation'],['Foundation models','foundation'],['Clinical trial analysis','trials']],'ECCV 2026 · U.S. and Chinese patent filings','patents'],
  ['Cardiac',[['Whole-heart segmentation','benchmark'],['Image synthesis','benchmark'],['Cross-site evaluation','benchmark']],'MICCAI CARE 2026 · Best Paper & MRI winner','care-award'],
  ['Retinal imaging',[['OCT mosaicking','retina'],['Image alignment','registration'],['Benchmarking','registration']],'ISBI oral · IEEE TMI · Learn2Reg','registration'],
